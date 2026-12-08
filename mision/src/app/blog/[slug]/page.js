@@ -1,10 +1,30 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { peliculas } from "@/data/peliculas";
+import { headers } from "next/headers";
 import Comentarios from "@/components/Comentarios";
+
+// Obtener las peliculas desde nuestra API.
+async function obtenerPeliculas() {
+  const cabeceras = await headers();
+  const host = cabeceras.get("host");
+  const protocolo = cabeceras.get("x-forwarded-proto") || "http";
+
+  const respuesta = await fetch(
+    `${protocolo}://${host}/api/peliculas`,
+    { cache: "no-store" }
+  );
+
+  if (!respuesta.ok) {
+    throw new Error("No se pudieron cargar las peliculas.");
+  }
+
+  return respuesta.json();
+}
 
 export default async function PeliculaPage({ params }) {
   const { slug } = await params;
+
+  const peliculas = await obtenerPeliculas();
 
   const pelicula = peliculas.find((p) => p.slug === slug);
 
@@ -22,9 +42,11 @@ export default async function PeliculaPage({ params }) {
       </Link>
 
       <div className="grid gap-12 md:grid-cols-2">
-        <div className="flex aspect-[3/4] items-center justify-center bg-zinc-800 text-zinc-500">
-          Poster de la pelicula
-        </div>
+        <img
+            src={pelicula.imagen}
+            alt={`Cartel de ${pelicula.titulo}`}
+            className="aspect-[3/4] w-full object-cover"
+            />
 
         <div className="flex flex-col justify-center">
           <p className="mb-4 text-sm font-semibold tracking-widest text-red-500">
@@ -48,6 +70,7 @@ export default async function PeliculaPage({ params }) {
           </p>
         </div>
       </div>
+
       <Comentarios slug={slug} />
     </main>
   );

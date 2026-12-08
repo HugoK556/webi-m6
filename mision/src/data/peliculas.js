@@ -5,6 +5,7 @@ export const peliculas = [
     anio: 2020,
     director: "Director 1",
     sinopsis: "Accion / Romance",
+    imagen: "/peliculas/pelicula-1.jpg",
   },
   {
     slug: "pelicula-2",
