@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { peliculas } from "@/data/peliculas";
+import Comentarios from "@/components/Comentarios";
 
 export default async function PeliculaPage({ params }) {
   const { slug } = await params;
@@ -47,6 +48,7 @@ export default async function PeliculaPage({ params }) {
           </p>
         </div>
       </div>
+      <Comentarios slug={slug} />
     </main>
   );
 }
