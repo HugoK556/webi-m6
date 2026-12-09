@@ -9,14 +9,10 @@ async function obtenerPeliculas() {
   const host = cabeceras.get("host"); // Dominio y puerto del server
   const protocolo = cabeceras.get("x-forwarded-proto") || "http"; // Obtenemos el protocolo, si no hay, usamos http
 
-  const url = `${protocolo}://${host}/api/peliculas`;
-
-  console.log("URL:", url);
-
-  const respuesta = await fetch(url, { cache: "no-store" });
-
-  console.log("Estado:", respuesta.status);
-  console.log("Tipo:", respuesta.headers.get("content-type"));
+  const respuesta = await fetch(
+    `${protocolo}://${host}/api/peliculas`, // URL de la API
+    { cache: "no-store" } // No guardamos datos en cache
+  );
 
   if (!respuesta.ok) {
     throw new Error("No se han podido cargar las peliculas.");
