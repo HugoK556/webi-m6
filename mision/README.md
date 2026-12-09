@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
 
-## Getting Started
+## Uso de IA
 
-First, run the development server:
+En esta mision he utilizado bastante la IA como apoyo, mucho mas que en otras misiones.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+En esta mision me he apoyado de ChatGPT (no premium, el normal) para poder desarrollar esta pagina. Primero, como en muchas de las misiones ya hechas, me ha dado el esquema de como deberian organizarse los archivos cuando le he dado mi idea.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A partir de hay, bajo mis ordenes ibamos archivo a archivo yo siciendole como quiero que sea, para no tener que estar todo el rato escribiendo codigo y tailwind, y cuando me lo daba yo lo editaba a mi gusto, cambiaba cosas, o añadia o quitaba en base a mi propio criterio.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Tambien iba haciendole preguntas en momentos clave como los comentarios donde no tenia mucha idea y empezaba entendiendo como iba a funcionar antes de tener el codigo, para saber como poder manipularlo.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Por ultimo me ayudo con el tema de subir la app a vercel aunque era bastante sencillo.
 
-## Learn More
+Ejemplos de prompts reales:
 
-To learn more about Next.js, take a look at the following resources:
+* "Como hago que se puedan poner comentarios y se guarden"
+* "Como subo mi pagina a vercel"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Autopsia
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. He separado los datos de las peliculas en un archivo llamado peliculas.js. Esto para tener todas las peliculas en el mismo sitio y poder cambiarlas o actualizarlas de manera mas comoda sin modificar el funcionamiento de la pagina.
 
-## Deploy on Vercel
+2. He hecho que los comentarios esten asociados a cada pelicula mediante su slug, y no mostrar todos los comentarios en una unica lista. Asi cada pelicula tiene su propia seccion de comentarios con los suyos propios sin mezclarse.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pagina Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+https://webi-m6-mision.vercel.app/
