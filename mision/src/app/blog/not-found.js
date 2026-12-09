@@ -1,3 +1,5 @@
+// MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
+
 import Link from "next/link";
 
 export default function NotFound() {

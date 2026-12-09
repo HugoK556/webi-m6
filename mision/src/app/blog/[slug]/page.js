@@ -1,21 +1,26 @@
+// MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import Comentarios from "@/components/Comentarios";
 
-// Obtener las peliculas desde nuestra API.
 async function obtenerPeliculas() {
   const cabeceras = await headers();
   const host = cabeceras.get("host");
   const protocolo = cabeceras.get("x-forwarded-proto") || "http";
 
-  const respuesta = await fetch(
-    `${protocolo}://${host}/api/peliculas`,
-    { cache: "no-store" }
-  );
+  const url = `${protocolo}://${host}/api/peliculas`;
+
+  console.log("URL:", url);
+
+  const respuesta = await fetch(url, { cache: "no-store" });
+
+  console.log("Estado:", respuesta.status);
+  console.log("Tipo:", respuesta.headers.get("content-type"));
 
   if (!respuesta.ok) {
-    throw new Error("No se pudieron cargar las peliculas.");
+    throw new Error("No se han podido cargar las peliculas.");
   }
 
   return respuesta.json();
@@ -26,7 +31,7 @@ export default async function PeliculaPage({ params }) {
 
   const peliculas = await obtenerPeliculas();
 
-  const pelicula = peliculas.find((p) => p.slug === slug);
+  const pelicula = peliculas.find((p) => p.slug === slug); // Pelicula cuyo slug coincide con el de la URL.
 
   if (!pelicula) {
     notFound();
@@ -58,7 +63,7 @@ export default async function PeliculaPage({ params }) {
           </h1>
 
           <p className="mb-8 text-zinc-400">
-            {pelicula.anio} · {pelicula.director}
+            {pelicula.anio} · {pelicula.genero}
           </p>
 
           <h2 className="mb-3 text-xl font-semibold">

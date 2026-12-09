@@ -1,19 +1,25 @@
-import Link from "next/link";
-import { headers } from "next/headers";
+// MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
+
+import Link from "next/link"; // Navegar entre paginas sin recargar
+import { headers } from "next/headers"; // Informacion de la peticion
 
 // Obtener las peliculas desde nuestra API.
 async function obtenerPeliculas() {
-  const cabeceras = await headers();
-  const host = cabeceras.get("host");
-  const protocolo = cabeceras.get("x-forwarded-proto") || "http";
+  const cabeceras = await headers(); // Cabeceras de la peticion actual
+  const host = cabeceras.get("host"); // Dominio y puerto del server
+  const protocolo = cabeceras.get("x-forwarded-proto") || "http"; // Obtenemos el protocolo, si no hay, usamos http
 
-  const respuesta = await fetch(
-    `${protocolo}://${host}/api/peliculas`,
-    { cache: "no-store" }
-  );
+  const url = `${protocolo}://${host}/api/peliculas`;
+
+  console.log("URL:", url);
+
+  const respuesta = await fetch(url, { cache: "no-store" });
+
+  console.log("Estado:", respuesta.status);
+  console.log("Tipo:", respuesta.headers.get("content-type"));
 
   if (!respuesta.ok) {
-    throw new Error("No se pudieron cargar las peliculas.");
+    throw new Error("No se han podido cargar las peliculas.");
   }
 
   return respuesta.json();
@@ -25,16 +31,14 @@ export default async function BlogPage() {
   return (
     <main className="mx-auto max-w-6xl px-8 py-16">
       <p className="mb-3 text-sm font-semibold tracking-widest text-red-500">
-        NUESTRO CATALOGO
+        CATALOGO DE PELICULAS
       </p>
 
       <h1 className="mb-4 text-4xl font-bold">
         Peliculas
       </h1>
 
-      <p className="mb-12 text-zinc-400">
-        Descubre nuestra seleccion de peliculas y conoce sus historias.
-      </p>
+      <br/>
 
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {peliculas.map((pelicula) => (
@@ -55,7 +59,7 @@ export default async function BlogPage() {
                 </h2>
 
                 <p className="mb-3 text-sm text-zinc-400">
-                  {pelicula.anio} · {pelicula.director}
+                  {pelicula.anio} · {pelicula.genero}
                 </p>
 
                 <p className="text-sm text-zinc-300">

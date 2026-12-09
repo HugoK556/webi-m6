@@ -1,7 +1,10 @@
-"use client";
+// MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
+
+"use client"; // Se ejecuta en el clinete
 
 import { useEffect, useState } from "react";
 
+// Componente de comentarios (recibimos el slug de cual pelicula)
 export default function Comentarios({ slug }) {
   const [comentarios, setComentarios] = useState([]);
   const [nombre, setNombre] = useState("");
@@ -9,7 +12,7 @@ export default function Comentarios({ slug }) {
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  // Obtenemos los comentarios de la pelicula.
+  // Obtenemos los comentarios de la pelicula cuando el componente cambia
   useEffect(() => {
     async function cargarComentarios() {
       try {
@@ -22,20 +25,20 @@ export default function Comentarios({ slug }) {
         const datos = await res.json();
         setComentarios(datos);
       } catch {
-        setMensaje("No se pudieron cargar los comentarios.");
+        setMensaje("No se han podido cargar los comentarios.");
       }
     }
 
     cargarComentarios();
-  }, [slug]);
+  }, [slug]); // Ejecutamos cuando cambia el slug
 
-  // Enviamos un comentario a nuestra API.
+  // Se ejecuta al enviar un comentario
   async function enviarComentario(event) {
-    event.preventDefault();
+    event.preventDefault(); // Que no recargue la pagina
     setMensaje("");
     setEnviando(true);
 
-    try {
+    try { // Lo enviamos a nuestra api
       const res = await fetch("/api/comentarios", {
         method: "POST",
         headers: {
@@ -50,12 +53,12 @@ export default function Comentarios({ slug }) {
         throw new Error(datos.error);
       }
 
-      setComentarios((actuales) => [...actuales, datos]);
+      setComentarios((actuales) => [...actuales, datos]); // Lo añadimos sin borrar el resto
       setNombre("");
       setTexto("");
-      setMensaje("Comentario publicado correctamente.");
+      setMensaje("Comentario publicado.");
     } catch (error) {
-      setMensaje(error.message || "No se pudo publicar el comentario.");
+      setMensaje(error.message || "No se ha podido publicar el comentario.");
     } finally {
       setEnviando(false);
     }
@@ -112,7 +115,7 @@ export default function Comentarios({ slug }) {
       <div className="space-y-5">
         {comentarios.length === 0 ? (
           <p className="text-zinc-500">
-            Todavia no hay comentarios. Se el primero en comentar.
+            Todavia no hay comentarios.
           </p>
         ) : (
           comentarios.map((comentario) => (

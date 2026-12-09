@@ -1,3 +1,5 @@
+// MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
+
 import Link from "next/link";
 
 export default function Home() {
@@ -18,16 +20,12 @@ export default function Home() {
 
       <section className="mx-auto flex max-w-5xl flex-col items-center px-6 py-32 text-center">
         <p className="mb-6 text-sm font-semibold tracking-[0.3em] text-red-500">
-          PELICULAS
+          MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
         </p>
 
         <h2 className="mb-6 text-5xl font-bold md:text-7xl">
           Peliculas
         </h2>
-
-        <p className="mb-10 max-w-xl text-lg text-zinc-400">
-          Peliculas
-        </p>
 
         <Link
           href="/blog"
