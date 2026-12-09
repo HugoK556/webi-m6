@@ -6,20 +6,20 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <nav className="flex items-center justify-between border-b border-zinc-800 px-8 py-6">
-        <h1 className="text-xl font-bold tracking-widest">
+        <h1 className="text-xl font-bold">
           PELICULAS
         </h1>
 
         <Link
           href="/blog"
-          className="text-sm text-zinc-300 hover:text-white"
+          className="text-sm text-zinc-300"
         >
           Peliculas
         </Link>
       </nav>
 
       <section className="mx-auto flex max-w-5xl flex-col items-center px-6 py-32 text-center">
-        <p className="mb-6 text-sm font-semibold tracking-[0.3em] text-red-500">
+        <p className="mb-6 text-md font-semibold text-red-500">
           MISION 6 - BOSS FINAL: NEXT.JS / HUGO COBOS GUTIERREZ INSO3ºB
         </p>
 
@@ -29,7 +29,7 @@ export default function Home() {
 
         <Link
           href="/blog"
-          className="bg-red-600 px-8 py-3 font-semibold transition hover:bg-red-700"
+          className="bg-red-600 px-8 py-3 font-semibold hover:bg-red-700"
         >
           Ver peliculas
         </Link>

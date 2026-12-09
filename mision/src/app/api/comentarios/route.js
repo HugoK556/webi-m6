@@ -6,7 +6,6 @@ const almacen = globalThis; // Objeto global del servidor para compartir los dat
 
 almacen.__comentarios ??= []; // ??= solo asigna el array si el valor es null o undefined.
 
-// Guardamos una referencia al array de comentarios.
 const comentarios = almacen.__comentarios; // Referencia al array de comentarios
 
 // GET
@@ -18,7 +17,7 @@ export async function GET(request) {
     (comentario) => comentario.slug === slug // Comprobamos que el slug de cada comentario coincida con el solicitado.
   );
 
-  return NextResponse.json(resultado); // Devolvemos en formato JSON con estado HTTP 200.
+  return NextResponse.json(resultado); // Devolvemos en formato JSON con estado HTTP 200 (correcto).
 }
 
 // POST
@@ -56,5 +55,5 @@ export async function POST(request) {
 
   comentarios.push(nuevoComentario); 
 
-  return NextResponse.json(nuevoComentario, { status: 201 }); // Devolvemos el comentario creado y el codigo HTTP 201, que indica que se ha creado correctamente.
+  return NextResponse.json(nuevoComentario, { status: 201 }); // Devolvemos el comentario creado y el codigo HTTP 201 (correcto).
 }

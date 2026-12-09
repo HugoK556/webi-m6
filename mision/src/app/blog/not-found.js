@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
-      <p className="mb-4 text-sm font-semibold tracking-widest text-red-500">
+      <p className="mb-4 text-sm font-semibold text-red-500">
         ERROR 404
       </p>
 

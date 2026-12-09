@@ -26,7 +26,7 @@ export default async function BlogPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-8 py-16">
-      <p className="mb-3 text-sm font-semibold tracking-widest text-red-500">
+      <p className="mb-3 text-sm font-semibold text-red-500">
         CATALOGO DE PELICULAS
       </p>
 
@@ -46,7 +46,7 @@ export default async function BlogPage() {
               <img
                 src={pelicula.imagen}
                 alt={`Cartel de ${pelicula.titulo}`}
-                className="aspect-[3/4] w-full object-cover"
+                className="aspect-[3/4] w-full object-cover" // Todas el mismo tamaño
                 />
 
               <div className="p-5">

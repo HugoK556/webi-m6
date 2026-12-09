@@ -2,7 +2,7 @@
 
 "use client";
 
-export default function Error({ error, reset }) {
+export default function Error({ reset }) {
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center">
       <h1 className="mb-4 text-3xl font-bold">

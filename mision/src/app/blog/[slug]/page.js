@@ -50,7 +50,7 @@ export default async function PeliculaPage({ params }) {
             />
 
         <div className="flex flex-col justify-center">
-          <p className="mb-4 text-sm font-semibold tracking-widest text-red-500">
+          <p className="mb-4 text-sm font-semibold text-red-500">
             DETALLES DE LA PELICULA
           </p>
 
@@ -66,7 +66,7 @@ export default async function PeliculaPage({ params }) {
             Sinopsis
           </h2>
 
-          <p className="leading-7 text-zinc-300">
+          <p className="text-zinc-300">
             {pelicula.sinopsis}
           </p>
         </div>
